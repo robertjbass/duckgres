@@ -2,7 +2,7 @@ name: DuckDB runtime candidate
 
 on:
   push:
-    branches: [fix/duckdb-2-cloud-sql, fix/stock-copy-cancel, feat/c823-extension-lockdown-stock, feat/c823-stock-lockdown-duckdb-1-5-2]
+    branches: [fix/duckdb-2-cloud-sql, fix/stock-copy-cancel, feat/c823-extension-lockdown-stock, feat/c823-stock-lockdown-duckdb-1-5-2, upgrade/duckdb-2-0-1-stock]
   workflow_dispatch:
 
 permissions:
@@ -29,9 +29,11 @@ jobs:
           - duckdb: 1.5.6
             bindings: v0.10506.0
             artifact_version: v0.1.9-layerbase
-          - duckdb: 2.0.0
-            bindings: v0.20000.0
-            artifact_version: v0.2.2-layerbase
+          # DuckDB 2.0.1 fixes a deadlock in 2.0.0 that could hang a canceled
+          # COPY TO file (duckdb/duckdb#27398).
+          - duckdb: 2.0.1
+            bindings: v0.20001.0
+            artifact_version: v0.2.3-layerbase
     runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 30
     env:
@@ -78,8 +80,8 @@ jobs:
           status=$?
           set -e
           cat appender-diagnostic.txt
-          if [ "${{ matrix.runtime.duckdb }}" != "2.0.0" ] && [ "$status" -ne 0 ]; then exit "$status"; fi
-          if [ "${{ matrix.runtime.duckdb }}" = "2.0.0" ] && [ "$status" -ne 0 ]; then
+          if [ "${{ matrix.runtime.duckdb }}" != "2.0.1" ] && [ "$status" -ne 0 ]; then exit "$status"; fi
+          if [ "${{ matrix.runtime.duckdb }}" = "2.0.1" ] && [ "$status" -ne 0 ]; then
             test "$status" -eq 1
             python3 scripts/check-appender-diagnostic.py appender-diagnostic.txt
             echo '::warning::Known upstream driver continuation-after-error contract fails on stable 2.0 bindings. Duckgres stops at the first error; wire rollback tests are the release gate. See duckdb/duckdb-go#217.'
