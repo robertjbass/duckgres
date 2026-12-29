@@ -111,8 +111,8 @@ func TestQuackNativeAuthenticationSharedInstanceAndRestart(t *testing.T) {
 			if err := pg.QueryRowContext(ctx, "SELECT library_version FROM pragma_version()").Scan(&engineVersion); err != nil {
 				t.Fatal(err)
 			}
-			if engineVersion != "v2.0.0" {
-				t.Fatalf("Quack qualification requires v2.0.0, got %s", engineVersion)
+			if engineVersion != "v2.0.1" {
+				t.Fatalf("Quack qualification requires v2.0.1, got %s", engineVersion)
 			}
 			t.Logf("native shared instance engine=%s", engineVersion)
 			if cycle == 0 {
