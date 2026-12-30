@@ -834,14 +834,15 @@ MIT
 The shared candidate source retains the official stable driver
 `duckdb-go/v2 v2.10506.0`. Its committed dependency pins embed **DuckDB 1.5.6**
 through `duckdb-go-bindings v0.10506.0`. The native candidate workflow also
-qualifies **DuckDB 2.0.0** using the published stable bindings `v0.20000.0` and
+qualifies **DuckDB 2.0.1** using the published stable bindings `v0.20001.0` and
 its official `go.duckdb.org/libduckdb` native modules. No unmerged driver fork,
 alpha, dev or nightly dependency is used. Each Actions artifact includes the
 exact generated `go.mod`, `go.sum`, dependency list and source commit.
 
 Proposed immutable artifact identifiers are `v0.1.7-layerbase` for the corrected
 1.5.6 proxy and `v0.2.0-layerbase` for the 2.0 candidate. This workflow does not
-publish either release. Do not overwrite `v0.1.6-layerbase`, `v0.1.5-layerbase`
+publish either release. The DuckDB 2.0.1 candidate is `v0.2.3-layerbase`; the
+2.0.0 releases stay as they are. Do not overwrite `v0.1.6-layerbase`, `v0.1.5-layerbase`
 or any older retained artifact.
 
 Run `just test-embedded-version v1.5.6` and `just test-cloud-sql v1.5.6`.
@@ -901,9 +902,9 @@ row assertions, not unsupported continuation after failure, gate the fork.
 
 To reproduce 2.0 without altering canonical dependency pins, copy `go.mod` and
 `go.sum` to a temporary `.mod`/`.sum` pair, run
-`go mod edit -modfile=<temporary.mod> -require=github.com/duckdb/duckdb-go-bindings@v0.20000.0`,
+`go mod edit -modfile=<temporary.mod> -require=github.com/duckdb/duckdb-go-bindings@v0.20001.0`,
 and set `GOFLAGS="-modfile=<temporary.mod> -mod=mod"` for
-`just test-cloud-sql v2.0.0` and the other targeted recipes.
+`just test-cloud-sql v2.0.1` and the other targeted recipes.
 
 ### Publication and rollback
 
